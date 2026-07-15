@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-label="Desen tehnic demonstrativ al unei structuri metalice">
+  <!-- PLACEHOLDER DEMONSTRATIV — se înlocuiește cu fotografia industrială licențiată -->
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#232A31" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="720" fill="#101317"/>
+  <rect width="960" height="720" fill="url(#grid)"/>
+
+  <!-- cadru fișă tehnică -->
+  <rect x="40" y="40" width="880" height="640" fill="none" stroke="#39424B" stroke-width="1.5"/>
+
+  <!-- grindă cu zăbrele (truss) -->
+  <g stroke="#A9B2BB" stroke-width="2.5" fill="none">
+    <path d="M120 470 H840"/>
+    <path d="M160 330 H800"/>
+    <path d="M160 330 L120 470 M800 330 L840 470"/>
+    <path d="M160 330 L240 470 L320 330 L400 470 L480 330 L560 470 L640 330 L720 470 L800 330"/>
+  </g>
+  <!-- tălpi / plăci de bază -->
+  <g fill="#39424B">
+    <rect x="104" y="470" width="52" height="10"/>
+    <rect x="804" y="470" width="52" height="10"/>
+  </g>
+  <!-- găuri de prindere -->
+  <g fill="none" stroke="#7D868F" stroke-width="1.5">
+    <circle cx="130" cy="475" r="3"/><circle cx="146" cy="475" r="3"/>
+    <circle cx="814" cy="475" r="3"/><circle cx="830" cy="475" r="3"/>
+  </g>
+
+  <!-- traseu de debitare accent -->
+  <g stroke="#F97316" stroke-width="2" fill="none">
+    <path d="M480 330 L560 470" stroke-dasharray="6 6"/>
+    <circle cx="480" cy="330" r="4"/>
+  </g>
+
+  <!-- linie de cotă jos -->
+  <g stroke="#7D868F" stroke-width="1">
+    <path d="M120 540 H840"/>
+    <path d="M120 532 V548 M840 532 V548"/>
+  </g>
+  <g font-family="IBM Plex Mono, Consolas, monospace" font-size="16" fill="#7D868F" letter-spacing="2">
+    <text x="480" y="566" text-anchor="middle">L = 7200</text>
+    <text x="94" y="405" transform="rotate(-90 94 405)" text-anchor="middle">H = 1400</text>
+    <text x="64" y="80">SM-DWG-01</text>
+    <text x="896" y="80" text-anchor="end">SCARA 1:50</text>
+    <text x="64" y="660">MATERIAL: S355 · DEMO</text>
+    <text x="896" y="660" text-anchor="end" fill="#F97316">TRASEU DEBITARE</text>
+  </g>
+</svg>

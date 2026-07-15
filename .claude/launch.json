@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "sermet-static",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8377", "--directory", "C:/Users/Administrator/Desktop/SerMEt"],
+      "port": 8377
+    }
+  ]
+}

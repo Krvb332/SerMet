@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ro" data-intro="done">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ser-Met Construct — Structuri metalice, debitare CNC &amp; laser</title>
+  <meta name="description" content="Proiectăm, debităm și asamblăm structuri și confecții metalice la comandă: debitare CNC și laser, oțel, inox și aluminiu. Estimator de cost orientativ online.">
+  <!-- CONFIGURABIL: înlocuiește URL-ul canonic și datele Open Graph cu domeniul real -->
+  <meta property="og:title" content="Ser-Met Construct — Structuri metalice, debitare CNC & laser">
+  <meta property="og:description" content="Structuri și confecții metalice la comandă. Debitare CNC și laser, de la schiță la execuție.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ro_RO">
+  <meta name="theme-color" content="#0B0D0F">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+
+  <script>
+    // Decide sincron dacă rulează intro-ul (o dată per sesiune, niciodată cu reduced-motion).
+    // Failsafe: dacă GSAP sau index.js nu se încarcă, atributul revine la "done" după 2,6 s.
+    (function () {
+      try {
+        var seen = sessionStorage.getItem('sermet:intro');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!seen && !reduce) {
+          document.documentElement.setAttribute('data-intro', 'pending');
+          setTimeout(function () {
+            if (document.documentElement.getAttribute('data-intro') === 'pending') {
+              document.documentElement.setAttribute('data-intro', 'done');
+            }
+          }, 2600);
+        }
+      } catch (e) { /* stocare indisponibilă: stare finală directă */ }
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="assets/index.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#continut">Sari la conținut</a>
+
+<!-- Overlay-ul de opening: vizibil doar când documentul are data-intro="pending" -->
+<div class="intro-overlay" id="intro-overlay" aria-hidden="true">
+  <div class="intro-panel">
+    <p class="intro-logo mono">SER-MET<span class="intro-logo-sub">CONSTRUCT</span></p>
+    <span class="intro-rule" aria-hidden="true"></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container site-header-inner">
+    <a class="logo" href="#continut" aria-label="Ser-Met Construct — începutul paginii">
+      <span class="logo-mark">SER-MET</span>
+      <span class="logo-sub mono">CONSTRUCT</span>
+    </a>
+
+    <nav class="site-nav" id="nav-principal" aria-label="Navigație principală">
+      <ul class="site-nav-list">
+        <li><a href="#servicii">Servicii</a></li>
+        <li><a href="#proces">Proces</a></li>
+        <li><a href="#avantaje">Avantaje</a></li>
+        <li><a href="#estimator">Estimator</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm nav-cta" href="#contact">Solicită ofertă</a>
+    </nav>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-label">Meniu</span>
+    </button>
+  </div>
+</header>
+
+<main id="continut">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero" aria-labelledby="hero-titlu">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow mono intro-target">ATELIER DE CONFECȚII METALICE</p>
+        <h1 id="hero-titlu" class="intro-target">Din tablă brută,<br>piese exacte.</h1>
+
+        <div class="dim intro-target" aria-hidden="true">
+          <span class="dim-tick"></span>
+          <span class="dim-label mono">DE LA SCHIȚĂ LA EXECUȚIE</span>
+          <span class="dim-tick"></span>
+        </div>
+
+        <p class="hero-lead intro-target">
+          Proiectăm, debităm și asamblăm structuri și confecții metalice la comandă,
+          cu toleranțe controlate și termene asumate. Oțel, inox și aluminiu,
+          prelucrate CNC și laser.
+        </p>
+
+        <div class="hero-actions intro-target">
+          <a class="btn btn-primary" href="#estimator">Estimează costul</a>
+          <a class="btn btn-secondary" href="#servicii">Vezi serviciile</a>
+        </div>
+
+        <ul class="hero-specs mono intro-target" aria-label="Capabilități tehnice">
+          <li>DEBITARE CNC / LASER</li>
+          <li>S235 · S355 · INOX 304 · AL</li>
+          <li>FIȘIERE DXF / DWG / STEP</li>
+        </ul>
+      </div>
+
+      <div class="hero-media intro-target">
+        <!-- CONFIGURABIL: înlocuiește placeholder-ul cu fotografia industrială licențiată.
+             Decomentează sursele AVIF/WebP după ce adaugi fișierele în assets/:
+        <picture>
+          <source type="image/avif" srcset="assets/hero.avif">
+          <source type="image/webp" srcset="assets/hero.webp">
+          <img ... >
+        </picture>
+        -->
+        <picture>
+          <img src="assets/hero-placeholder.svg" width="960" height="720"
+               alt="Desen tehnic demonstrativ: ansamblu de structură metalică cu linii de cotă"
+               fetchpriority="high" decoding="async">
+        </picture>
+        <p class="hero-media-caption mono">FIG. 01 — ANSAMBLU DEMONSTRATIV</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== SERVICII ============================== -->
+  <section class="section" id="servicii" aria-labelledby="servicii-titlu">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow mono">SERVICII</p>
+        <h2 id="servicii-titlu">Patru ateliere, un singur flux</h2>
+        <p class="section-lead">Fiecare lucrare trece prin același control: desen verificat, material trasabil, execuție măsurată.</p>
+      </header>
+
+      <div class="card-grid">
+        <article class="card glass">
+          <h3>Structuri metalice</h3>
+          <p>Hale, platforme, scări și console — proiectate și sudate pe baza desenelor tale sau ale biroului nostru tehnic.</p>
+          <p class="card-tag mono">SUDURĂ MIG/MAG · ASAMBLARE</p>
+        </article>
+        <article class="card glass">
+          <h3>Debitare CNC</h3>
+          <p>Debitare cu plasmă pe masă CNC pentru table groase și serii mari, cu imbricare optimizată a reperelor.</p>
+          <p class="card-tag mono">PLASMĂ · TABLE GROASE</p>
+        </article>
+        <article class="card glass">
+          <h3>Debitare laser</h3>
+          <p>Contururi fine și decupaje precise în oțel, inox și aluminiu, direct din fișierele tale DXF sau DWG.</p>
+          <p class="card-tag mono">CONTUR FIN · SERII MICI–MARI</p>
+        </article>
+        <article class="card glass">
+          <h3>Confecții metalice</h3>
+          <p>Porți, balustrade, carcase și repere unicat — îndoite, sudate și finisate la comandă, bucată cu bucată.</p>
+          <p class="card-tag mono">UNICAT · SERIE MICĂ</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PROCES ============================== -->
+  <section class="section section-alt" id="proces" aria-labelledby="proces-titlu">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow mono">PROCES</p>
+        <h2 id="proces-titlu">De la schiță la execuție</h2>
+      </header>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-index mono">01</span>
+          <h3>Consultare</h3>
+          <p>Discutăm cerința, materialul și termenul. Primim schițe, desene sau doar o idee.</p>
+        </li>
+        <li class="step">
+          <span class="step-index mono">02</span>
+          <h3>Proiectare</h3>
+          <p>Pregătim desenele de execuție și fișierele de debitare, apoi le validăm împreună.</p>
+        </li>
+        <li class="step">
+          <span class="step-index mono">03</span>
+          <h3>Debitare</h3>
+          <p>Tăiem reperele pe CNC sau laser, cu materialul potrivit și consum optimizat.</p>
+        </li>
+        <li class="step">
+          <span class="step-index mono">04</span>
+          <h3>Asamblare</h3>
+          <p>Sudăm, îndoim și finisăm ansamblele, cu verificare dimensională la fiecare fază.</p>
+        </li>
+        <li class="step">
+          <span class="step-index mono">05</span>
+          <h3>Livrare</h3>
+          <p>Predăm lucrarea la termenul agreat, cu montaj la fața locului unde este cazul.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================== AVANTAJE ============================== -->
+  <section class="section" id="avantaje" aria-labelledby="avantaje-titlu">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow mono">AVANTAJE</p>
+        <h2 id="avantaje-titlu">De ce Ser-Met</h2>
+      </header>
+
+      <div class="advantage-grid">
+        <div class="advantage">
+          <h3>Precizie</h3>
+          <p>Lucrăm după desen, nu după ochi. Fiecare reper este măsurat înainte să plece din atelier.</p>
+        </div>
+        <div class="advantage">
+          <h3>Flexibilitate</h3>
+          <p>De la o singură piesă unicat la serii întregi — adaptăm fluxul la proiectul tău, nu invers.</p>
+        </div>
+        <div class="advantage">
+          <h3>Execuție la comandă</h3>
+          <p>Nu vindem produse de raft. Tot ce iese pe poartă este construit pentru cerința ta exactă.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== ESTIMATOR ============================== -->
+  <section class="section section-alt" id="estimator" aria-labelledby="estimator-titlu">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow mono">ESTIMATOR</p>
+        <h2 id="estimator-titlu">Calculează un cost orientativ</h2>
+        <p class="section-lead">
+          Alege serviciul și parametrii piesei; primești un interval de preț informativ.
+          <span class="badge">Tarife demonstrative</span>
+        </p>
+      </header>
+
+      <noscript>
+        <p class="notice">Estimatorul are nevoie de JavaScript. Scrie-ne direct la secțiunea de contact.</p>
+      </noscript>
+
+      <div class="estimator-layout">
+        <form class="estimator-form glass" id="estimator-form" novalidate>
+          <div class="field">
+            <label for="serviciu">Serviciu</label>
+            <select id="serviciu" name="serviciu" class="select"></select>
+          </div>
+
+          <div class="field">
+            <label for="material">Material</label>
+            <select id="material" name="material" class="select"></select>
+          </div>
+
+          <div class="field">
+            <label for="grosime">Grosime tablă <span class="mono unit">MM</span></label>
+            <div class="slider-row">
+              <input type="range" id="grosime" name="grosime" class="slider" min="1" max="30" step="0.5" value="5"
+                     aria-describedby="grosime-valoare eroare-grosime">
+              <output id="grosime-valoare" class="mono slider-value" for="grosime">5 mm</output>
+            </div>
+            <p class="field-error" id="eroare-grosime" hidden></p>
+          </div>
+
+          <hr class="separator">
+
+          <fieldset class="field-group">
+            <legend>Dimensiuni piesă</legend>
+            <div class="field-cols">
+              <div class="field">
+                <label for="lungime">Lungime <span class="mono unit">MM</span></label>
+                <input type="number" id="lungime" name="lungime" class="input" inputmode="decimal"
+                       min="10" max="6000" step="1" placeholder="ex. 1200" aria-describedby="eroare-lungime">
+                <p class="field-error" id="eroare-lungime" hidden></p>
+              </div>
+              <div class="field">
+                <label for="latime">Lățime <span class="mono unit">MM</span></label>
+                <input type="number" id="latime" name="latime" class="input" inputmode="decimal"
+                       min="10" max="2500" step="1" placeholder="ex. 600" aria-describedby="eroare-latime">
+                <p class="field-error" id="eroare-latime" hidden></p>
+              </div>
+              <div class="field">
+                <label for="cantitate">Cantitate <span class="mono unit">BUC</span></label>
+                <input type="number" id="cantitate" name="cantitate" class="input" inputmode="numeric"
+                       min="1" max="500" step="1" value="1" aria-describedby="eroare-cantitate">
+                <p class="field-error" id="eroare-cantitate" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <hr class="separator">
+
+          <fieldset class="field-group">
+            <legend>Complexitate</legend>
+            <div class="radio-group" id="complexitate-group"></div>
+          </fieldset>
+
+          <div class="field">
+            <label for="finisaj">Finisaj</label>
+            <select id="finisaj" name="finisaj" class="select"></select>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit">Calculează estimarea</button>
+        </form>
+
+        <aside class="estimator-result glass" aria-labelledby="rezultat-titlu">
+          <h3 id="rezultat-titlu" class="mono result-heading">FIȘĂ DE CALCUL</h3>
+
+          <div id="rezultat-gol" class="result-empty">
+            <p>Completează parametrii piesei și apasă „Calculează estimarea”.</p>
+          </div>
+
+          <div id="rezultat" class="result-body" hidden aria-live="polite">
+            <dl class="result-summary mono" id="rezultat-sumar"></dl>
+            <div class="dim" aria-hidden="true">
+              <span class="dim-tick"></span>
+              <span class="dim-label mono">INTERVAL ESTIMAT</span>
+              <span class="dim-tick"></span>
+            </div>
+            <p class="result-range mono" id="rezultat-interval"></p>
+            <p class="result-disclaimer">
+              Estimare orientativă. Prețul final se stabilește după analiza desenelor și a materialului.
+            </p>
+            <button class="btn btn-secondary btn-block" type="button" id="rezultat-cta">
+              Trimite cererea cu aceste detalii
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CONTACT / CTA FINAL ============================== -->
+  <section class="section" id="contact" aria-labelledby="contact-titlu">
+    <div class="container contact-layout">
+      <div class="contact-copy">
+        <p class="eyebrow mono">CONTACT</p>
+        <h2 id="contact-titlu">Trimite desenul. Primești un preț.</h2>
+        <p class="section-lead">
+          Răspundem cu o ofertă fermă după ce analizăm cerința — de obicei în aceeași zi lucrătoare.
+        </p>
+        <ul class="contact-list">
+          <!-- CONFIGURABIL: datele de contact reale se setează în assets/index.js (siteConfig) și aici -->
+          <li><span class="mono contact-label">E-MAIL</span> <a href="mailto:oferte@sermet.example" id="contact-email-link">oferte@sermet.example</a></li>
+          <li><span class="mono contact-label">TELEFON</span> <a href="tel:+40700000000">+40 700 000 000</a></li>
+          <li><span class="mono contact-label">PROGRAM</span> Luni–Vineri, 08–17</li>
+        </ul>
+      </div>
+
+      <div class="contact-form glass">
+        <div class="field">
+          <label for="contact-mesaj">Mesajul tău</label>
+          <textarea id="contact-mesaj" class="input" rows="9"
+                    placeholder="Descrie piesa sau proiectul — ori folosește estimatorul și trimitem sumarul automat."></textarea>
+        </div>
+        <a class="btn btn-primary btn-block" id="contact-trimite" href="mailto:oferte@sermet.example">
+          Deschide e-mail precompletat
+        </a>
+        <p class="contact-note">Fără backend în această etapă: butonul deschide clientul tău de e-mail.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="logo-mark footer-logo">SER-MET</p>
+      <p class="footer-tag mono">STRUCTURI · DEBITARE · CONFECȚII</p>
+    </div>
+    <div class="footer-col">
+      <!-- CONFIGURABIL: date demonstrative — înlocuiește cu datele firmei -->
+      <p>Ser-Met Construct SRL <span class="badge">date demo</span></p>
+      <p>Str. Industriei nr. 00, Oraș, România</p>
+      <p>CUI RO00000000 · Reg. Com. J00/000/0000</p>
+    </div>
+    <div class="footer-col">
+      <p><a href="#servicii">Servicii</a></p>
+      <p><a href="#estimator">Estimator</a></p>
+      <p><a href="#contact">Contact</a></p>
+    </div>
+  </div>
+  <div class="container footer-legal">
+    <p class="mono">© 2026 SER-MET CONSTRUCT — PAGINĂ DEMONSTRATIVĂ. TARIFELE ȘI DATELE DE CONTACT SUNT PLACEHOLDER.</p>
+  </div>
+</footer>
+
+</body>
+</html>
